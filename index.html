@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Josué Nivar de Jesús — Ingeniero Industrial</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #0a1628;
+    --blue: #185FA5;
+    --blue-light: #E6F1FB;
+    --blue-mid: #378ADD;
+    --gold: #C9963A;
+    --gold-light: #F5E6C8;
+    --white: #ffffff;
+    --gray-50: #f8f9fb;
+    --gray-100: #eef0f4;
+    --gray-300: #c4c9d4;
+    --gray-500: #7a8196;
+    --gray-700: #3d4460;
+    --text: #0f1c2e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--text); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem; height: 64px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-badge {
+    width: 40px; height: 40px; border-radius: 8px;
+    background: var(--navy); display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 600;
+    color: var(--gold); letter-spacing: 1px;
+  }
+  .logo-info p { font-size: 14px; font-weight: 500; color: var(--navy); line-height: 1.2; }
+  .logo-info span { font-size: 11px; color: var(--gray-500); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 13px; font-weight: 400; color: var(--gray-700); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--blue); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 7rem 3rem 4rem;
+    background: linear-gradient(135deg, var(--navy) 0%, #162a4a 60%, #1a3a6a 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(56,138,221,0.15) 0%, transparent 70%);
+  }
+  .hero::after {
+    content: 'JNJ'; position: absolute; right: 4rem; bottom: 3rem;
+    font-family: 'Playfair Display', serif; font-size: 180px; font-weight: 600;
+    color: rgba(255,255,255,0.03); line-height: 1; pointer-events: none;
+  }
+  .hero-content { max-width: 680px; position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,150,58,0.15); border: 1px solid rgba(201,150,58,0.3);
+    color: var(--gold); font-size: 12px; font-weight: 500; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 6px 14px; border-radius: 20px; margin-bottom: 1.5rem;
+  }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 600; color: var(--white); line-height: 1.15; margin-bottom: 1rem;
+  }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero p { font-size: 16px; color: rgba(255,255,255,0.65); line-height: 1.8; max-width: 520px; margin-bottom: 2rem; font-weight: 300; }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-gold {
+    padding: 12px 28px; background: var(--gold); color: var(--navy);
+    border-radius: 6px; font-size: 14px; font-weight: 500; text-decoration: none;
+    transition: opacity 0.2s; border: none; cursor: pointer;
+  }
+  .btn-gold:hover { opacity: 0.88; }
+  .btn-ghost {
+    padding: 12px 28px; background: transparent; color: var(--white);
+    border: 1px solid rgba(255,255,255,0.3); border-radius: 6px;
+    font-size: 14px; font-weight: 400; text-decoration: none; transition: border-color 0.2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.7); }
+  .hero-stats { display: flex; gap: 2.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--white); font-weight: 600; }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+
+  /* SECTIONS */
+  section { padding: 5rem 3rem; }
+  .section-header { margin-bottom: 3rem; }
+  .section-tag { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--blue); font-weight: 500; margin-bottom: 8px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; color: var(--navy); }
+
+  /* SOBRE MI */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-avatar {
+    width: 180px; height: 180px; border-radius: 50%;
+    background: var(--navy); display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 52px; color: var(--gold);
+    border: 4px solid var(--gold-light); margin-bottom: 1.5rem;
+  }
+  .about-text p { font-size: 15px; line-height: 1.9; color: var(--gray-700); margin-bottom: 1rem; font-weight: 300; }
+  .about-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
+  .chip { padding: 5px 14px; background: var(--blue-light); color: var(--blue); border-radius: 20px; font-size: 12px; font-weight: 500; }
+
+  /* HABILIDADES */
+  .skills-section { background: var(--gray-50); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .skill-card {
+    background: var(--white); border: 1px solid var(--gray-100);
+    border-radius: 12px; padding: 1.4rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .skill-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(10,22,40,0.08); }
+  .skill-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .skill-name { font-size: 14px; font-weight: 500; color: var(--navy); }
+  .skill-pct { font-size: 12px; color: var(--blue); font-weight: 500; }
+  .skill-bar { height: 4px; background: var(--gray-100); border-radius: 2px; overflow: hidden; }
+  .skill-fill { height: 100%; background: linear-gradient(90deg, var(--blue) 0%, var(--blue-mid) 100%); border-radius: 2px; transition: width 1s ease; }
+
+  /* PROYECTOS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .project-card {
+    background: var(--white); border: 1px solid var(--gray-100);
+    border-radius: 16px; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(10,22,40,0.1); }
+  .project-img {
+    height: 160px; background: linear-gradient(135deg, var(--navy) 0%, #1e4080 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 48px; color: rgba(255,255,255,0.1);
+    position: relative; overflow: hidden;
+  }
+  .project-img-icon { position: absolute; font-size: 56px; opacity: 0.15; }
+  .project-img-label {
+    position: absolute; bottom: 12px; left: 12px;
+    background: var(--gold); color: var(--navy);
+    font-size: 10px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 4px;
+  }
+  .project-body { padding: 1.4rem; }
+  .project-title { font-size: 16px; font-weight: 500; color: var(--navy); margin-bottom: 8px; }
+  .project-desc { font-size: 13px; color: var(--gray-500); line-height: 1.7; margin-bottom: 1rem; font-weight: 300; }
+  .project-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tool-badge { padding: 3px 10px; background: var(--blue-light); color: var(--blue); border-radius: 4px; font-size: 11px; font-weight: 500; }
+
+  /* EXPERIENCIA */
+  .exp-section { background: var(--navy); }
+  .exp-section .section-tag { color: var(--gold); }
+  .exp-section .section-title { color: var(--white); }
+  .exp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .exp-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; overflow: hidden;
+    transition: background 0.2s;
+  }
+  .exp-card:hover { background: rgba(255,255,255,0.08); }
+  .exp-card-img {
+    height: 130px;
+    background: linear-gradient(135deg, rgba(56,138,221,0.3) 0%, rgba(201,150,58,0.2) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 42px;
+  }
+  .exp-card-body { padding: 1.2rem; }
+  .exp-period { font-size: 11px; color: var(--gold); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+  .exp-role { font-size: 15px; font-weight: 500; color: var(--white); margin-bottom: 4px; }
+  .exp-company { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+  .exp-desc { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; font-weight: 300; }
+
+  /* CERTIFICACIONES */
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .cert-card {
+    background: var(--white); border: 1px solid var(--gray-100);
+    border-radius: 12px; padding: 1.4rem;
+    display: flex; align-items: flex-start; gap: 14px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .cert-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(10,22,40,0.08); }
+  .cert-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--gold-light); display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .cert-name { font-size: 14px; font-weight: 500; color: var(--navy); margin-bottom: 4px; }
+  .cert-inst { font-size: 12px; color: var(--gray-500); margin-bottom: 4px; }
+  .cert-year { font-size: 11px; color: var(--blue); font-weight: 500; }
+
+  /* CONTACTO */
+  .contact-section { background: var(--gray-50); }
+  .contact-inner { max-width: 600px; margin: 0 auto; text-align: center; }
+  .contact-inner .section-header { text-align: center; }
+  .contact-inner p { font-size: 15px; color: var(--gray-500); line-height: 1.8; margin-bottom: 2rem; font-weight: 300; }
+  .contact-cards { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .contact-card {
+    background: var(--white); border: 1px solid var(--gray-100);
+    border-radius: 12px; padding: 1.2rem 1.8rem;
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+    min-width: 200px;
+  }
+  .contact-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(10,22,40,0.08); }
+  .contact-card-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--blue-light); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .contact-card-label { font-size: 11px; color: var(--gray-500); }
+  .contact-card-value { font-size: 13px; font-weight: 500; color: var(--navy); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy); padding: 2rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  footer p { font-size: 13px; color: rgba(255,255,255,0.35); }
+  footer .footer-logo { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--gold); }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 3.5rem 1.5rem; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .hero::after { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#inicio" class="nav-logo">
+    <div class="logo-badge">JNJ</div>
+    <div class="logo-info">
+      <p>Josué Nivar de Jesús</p>
+      <span>Ingeniero Industrial</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#habilidades">Habilidades</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
+    <li><a href="#certificaciones">Certificaciones</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="hero-tag">Disponible para nuevos proyectos</div>
+    <h1>Josué <em>Nivar</em><br>de Jesús</h1>
+    <p>Ingeniero Industrial especializado en optimización de procesos, análisis de datos y automatización. Transformo datos en decisiones estratégicas con Power BI, VBA y herramientas de mejora continua.</p>
+    <div class="hero-btns">
+      <a href="#proyectos" class="btn-gold">Ver proyectos</a>
+      <a href="#contacto" class="btn-ghost">Contactarme</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">1+</div>
+        <div class="stat-label">Proyectos reales</div>
+      </div>
+      <div>
+        <div class="stat-num">360°</div>
+        <div class="stat-label">Visión de datos</div>
+      </div>
+      <div>
+        <div class="stat-num">RD</div>
+        <div class="stat-label">República Dominicana</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section id="sobre-mi">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div class="about-grid">
+      <div>
+        <div class="about-avatar">JNJ</div>
+        <div class="about-chips">
+          <span class="chip">Power BI</span>
+          <span class="chip">VBA / Macros</span>
+          <span class="chip">Lean Manufacturing</span>
+          <span class="chip">Six Sigma</span>
+          <span class="chip">Excel Avanzado</span>
+          <span class="chip">Gestión de proyectos</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="section-header">
+          <div class="section-tag">Sobre mí</div>
+          <h2 class="section-title">Ingeniero que convierte datos en valor</h2>
+        </div>
+        <p>Soy Josué Nivar de Jesús, Ingeniero Industrial con pasión por la automatización de procesos y el análisis de datos. Me especializo en crear soluciones que conectan la operación con la toma de decisiones estratégica.</p>
+        <p>Mi enfoque combina herramientas técnicas como Power BI y macros en VBA con metodologías de mejora continua, logrando resultados medibles y sostenibles en las organizaciones donde trabajo.</p>
+        <p style="color: #c9963a; font-style: italic;">📌 Actualmente abierto a nuevas oportunidades y proyectos freelance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HABILIDADES -->
+<section class="skills-section" id="habilidades">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div class="section-header">
+      <div class="section-tag">Competencias</div>
+      <h2 class="section-title">Habilidades técnicas</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-header"><span class="skill-name">Power BI</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header"><span class="skill-name">VBA / Macros Excel</span><span class="skill-pct">80%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header"><span class="skill-name">Excel Avanzado</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header"><span class="skill-name">Lean Manufacturing</span><span class="skill-pct">80%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header"><span class="skill-name">Six Sigma</span><span class="skill-pct">70%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header"><span class="skill-name">Gestión de proyectos</span><span class="skill-pct">75%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header"><span class="skill-name">Análisis de datos</span><span class="skill-pct">82%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header"><span class="skill-name">Mejora continua</span><span class="skill-pct">78%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section id="proyectos">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div class="section-header">
+      <div class="section-tag">Portafolio</div>
+      <h2 class="section-title">Proyectos destacados</h2>
+    </div>
+    <div class="projects-grid">
+
+      <!-- Proyecto Real -->
+      <div class="project-card">
+        <div class="project-img" style="background: linear-gradient(135deg, #0a1628 0%, #185FA5 100%);">
+          <span class="project-img-icon">📊</span>
+          <span class="project-img-label">Automatización</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Resumen de Puestos y Posiciones — Banco y Empresas</div>
+          <div class="project-desc">Desarrollo de una macro en VBS para filtrar y limpiar la data generada desde la herramienta de estructura organizacional, exportándola a Power BI para visualizar en tiempo real la cantidad de puestos y posiciones por grupo ocupacional, entre otras métricas clave de recursos humanos.</div>
+          <div class="project-tools">
+            <span class="tool-badge">VBA / VBS</span>
+            <span class="tool-badge">Power BI</span>
+            <span class="tool-badge">Excel</span>
+            <span class="tool-badge">ETL</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto placeholder 2 -->
+      <div class="project-card">
+        <div class="project-img" style="background: linear-gradient(135deg, #162a4a 0%, #1D9E75 100%);">
+          <span class="project-img-icon">⚙️</span>
+          <span class="project-img-label">Próximamente</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Tu próximo proyecto aquí</div>
+          <div class="project-desc">Agrega aquí la descripción de tu segundo proyecto. Puedes incluir el contexto, el problema que resolviste y los resultados obtenidos.</div>
+          <div class="project-tools">
+            <span class="tool-badge">Herramienta 1</span>
+            <span class="tool-badge">Herramienta 2</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto placeholder 3 -->
+      <div class="project-card">
+        <div class="project-img" style="background: linear-gradient(135deg, #162a4a 0%, #854F0B 100%);">
+          <span class="project-img-icon">📈</span>
+          <span class="project-img-label">Próximamente</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Tu próximo proyecto aquí</div>
+          <div class="project-desc">Agrega aquí la descripción de tu tercer proyecto. Cuéntale a los reclutadores qué impacto tuvo tu trabajo.</div>
+          <div class="project-tools">
+            <span class="tool-badge">Herramienta 1</span>
+            <span class="tool-badge">Herramienta 2</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCIA LABORAL -->
+<section class="exp-section" id="experiencia">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div class="section-header">
+      <div class="section-tag">Trayectoria</div>
+      <h2 class="section-title">Experiencia laboral</h2>
+    </div>
+    <div class="exp-grid">
+
+      <div class="exp-card">
+        <div class="exp-card-img">🏦</div>
+        <div class="exp-card-body">
+          <div class="exp-period">20XX — Presente</div>
+          <div class="exp-role">Tu cargo aquí</div>
+          <div class="exp-company">Nombre de la empresa</div>
+          <div class="exp-desc">Describe tus responsabilidades principales y logros en este puesto. ¿Qué procesos mejoraste? ¿Qué herramientas usaste?</div>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-card-img">🏭</div>
+        <div class="exp-card-body">
+          <div class="exp-period">20XX — 20XX</div>
+          <div class="exp-role">Tu cargo anterior aquí</div>
+          <div class="exp-company">Nombre de la empresa</div>
+          <div class="exp-desc">Describe tus responsabilidades y los proyectos más relevantes que trabajaste en esta posición.</div>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-card-img">📋</div>
+        <div class="exp-card-body">
+          <div class="exp-period">20XX — 20XX</div>
+          <div class="exp-role">Otro cargo aquí</div>
+          <div class="exp-company">Nombre de la empresa</div>
+          <div class="exp-desc">Agrega otra experiencia laboral relevante. Puedes editar o eliminar estas tarjetas según necesites.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICACIONES -->
+<section id="certificaciones">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div class="section-header">
+      <div class="section-tag">Formación</div>
+      <h2 class="section-title">Certificaciones</h2>
+    </div>
+    <div class="certs-grid">
+
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <div class="cert-name">Nombre de la certificación</div>
+          <div class="cert-inst">Institución que la otorgó</div>
+          <div class="cert-year">Año</div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <div class="cert-name">Nombre de la certificación</div>
+          <div class="cert-inst">Institución que la otorgó</div>
+          <div class="cert-year">Año</div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <div class="cert-name">Nombre de la certificación</div>
+          <div class="cert-inst">Institución que la otorgó</div>
+          <div class="cert-year">Año</div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <div class="cert-name">Nombre de la certificación</div>
+          <div class="cert-inst">Institución que la otorgó</div>
+          <div class="cert-year">Año</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact-section" id="contacto">
+  <div class="contact-inner">
+    <div class="section-header">
+      <div class="section-tag">Contacto</div>
+      <h2 class="section-title">¿Hablamos?</h2>
+    </div>
+    <p>Estoy disponible para proyectos freelance, consultoría o nuevas oportunidades laborales. No dudes en escribirme.</p>
+    <div class="contact-cards">
+      <a href="mailto:josuenivar@gmail.com" class="contact-card">
+        <div class="contact-card-icon">✉️</div>
+        <div>
+          <div class="contact-card-label">Correo electrónico</div>
+          <div class="contact-card-value">josuenivar@gmail.com</div>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/josuenivar/" target="_blank" class="contact-card">
+        <div class="contact-card-icon">💼</div>
+        <div>
+          <div class="contact-card-label">LinkedIn</div>
+          <div class="contact-card-value">Josué Nivar de Jesús</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">JNJ</div>
+  <p>© 2026 Josué Nivar de Jesús — Ingeniero Industrial</p>
+  <p>República Dominicana</p>
+</footer>
+
+</body>
+</html>
